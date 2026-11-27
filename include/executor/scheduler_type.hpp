@@ -5,7 +5,8 @@ namespace executor {
 
 enum SchedulerType {
     SHARED_QUEUE,
-    WORK_STEALING_QUEUE
+    WORK_STEALING_QUEUE,
+    LOCK_FREE_QUEUE
 };
 
 } // namespace

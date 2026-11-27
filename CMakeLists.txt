@@ -38,6 +38,8 @@ add_library(executor
     src/task_group.cpp
     src/shared_queue_scheduler.cpp
     src/work_stealing_scheduler.cpp
+    src/chase_lev_deque.cpp
+    src/lock_free_scheduler.cpp
 )
 
 target_include_directories(executor

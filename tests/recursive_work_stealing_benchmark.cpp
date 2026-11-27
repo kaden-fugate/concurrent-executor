@@ -9,10 +9,10 @@
 
 namespace {
 
-constexpr std::size_t worker_count = 8;
+constexpr std::size_t worker_count = 64;
 constexpr int branch_factor        = 6;
-constexpr int tree_depth           = 7;
-constexpr int benchmark_runs       = 30;
+constexpr int tree_depth           = 4;
+constexpr int benchmark_runs       = 250;
 
 std::uint64_t cpu_work(std::uint64_t value, std::size_t iterations) {
     for (std::size_t i = 0; i < iterations; ++i) {
@@ -116,12 +116,12 @@ long long run_once(
     pool.shutdown();
 
     const auto elapsed =
-        std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::duration_cast<std::chrono::nanoseconds>(
             end - start
         ).count();
 
     std::cout << scheduler_name
-              << ": " << elapsed << " ms"
+              << ": " << elapsed << " ns"
               << ", checksum: " << work.checksum()
               << '\n';
 
@@ -136,14 +136,15 @@ int main() {
               << ", tree depth: " << tree_depth
               << "\n\n";
 
-    long long shared_sum = 0;
-    long long stolen_sum = 0;
+    long long shared_sum    = 0;
+    long long stolen_sum    = 0;
+    long long lock_free_sum = 0;
     for (int run = 0; run < benchmark_runs; ++run) {
         std::cout << "Run " << run + 1 << '\n';
 
         shared_sum += run_once(
             executor::SHARED_QUEUE,
-            "Shared queue"
+            "Shared queue "
         );
 
         stolen_sum += run_once(
@@ -151,8 +152,15 @@ int main() {
             "Work stealing"
         );
 
+        lock_free_sum += run_once(
+            executor::LOCK_FREE_QUEUE,
+            "Lock free    "
+        );
+
         std::cout << '\n';
     }
+
     std::cout << "Shared queue avg: " << shared_sum / benchmark_runs <<
-        " Work stealing avg: " << stolen_sum / benchmark_runs << ".\n";
+        "ns Work stealing avg: " << stolen_sum / benchmark_runs << 
+        "ns Lock free avg: " << lock_free_sum / benchmark_runs << "ns.\n";
 }

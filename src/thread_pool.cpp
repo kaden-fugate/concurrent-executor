@@ -1,6 +1,7 @@
 #include "executor/thread_pool.hpp"
 #include "executor/detail/shared_queue_scheduler.hpp"
 #include "executor/detail/work_stealing_scheduler.hpp"
+#include "executor/detail/lock_free_scheduler.hpp"
 
 #include <exception>
 #include <iostream>
@@ -89,6 +90,8 @@ std::unique_ptr<detail::Scheduler> ThreadPool::make_scheduler(std::size_t n_work
             return std::make_unique<detail::SharedQueueScheduler>();
         case WORK_STEALING_QUEUE:
             return std::make_unique<detail::WorkStealingScheduler>(n_workers);
+        case LOCK_FREE_QUEUE:
+            return std::make_unique<detail::LockFreeScheduler>(n_workers);
         default:
             throw std::invalid_argument("Invalid scheduler type");
     }
