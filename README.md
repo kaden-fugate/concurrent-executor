@@ -1,4 +1,4 @@
-# Concurrent Executor
+# Thread Pool
 
 A C++20 fixed-size thread-pool library with configurable scheduling strategies.
 
