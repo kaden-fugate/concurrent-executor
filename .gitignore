@@ -32,6 +32,8 @@ basic_task_group
 thread_pool_tests_execute
 thread_pool_tests_submit
 concurrency_stress_tests
+recursive_work_stealing_benchmark
+chunk_processing_benchmark
 
 # MacOS bs
 .DS_Store
@@ -48,3 +50,5 @@ Makefile
 
 # Other garbage
 .vscode/
+.venv/
+*.csv
